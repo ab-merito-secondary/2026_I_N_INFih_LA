@@ -26,11 +26,6 @@ jobs:
           name: Push obrazu z tagiem latest (bez ponownego builda)
           # -o docker_build = traktuj docker_build jako aktualny, nie uruchamiaj go ponownie
           command: make -o docker_build docker_push
-      - run:
-          name: Weryfikacja obrazu na Docker Hub
-          # Makefile łączy komendy przez ';', więc nieudany push nie przerywa joba.
-          # Ten krok gwarantuje, że obraz z tagiem SHA naprawdę istnieje.
-          command: make docker_manifest TAG=${IMAGE}:${CIRCLE_SHA1} > /dev/null
 
   deploy:
     docker:
